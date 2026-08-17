@@ -1,0 +1,19 @@
+cat > .gitignore <<'EOF'
+.DS_Store
+
+# Python
+__pycache__/
+*.pyc
+.venv/
+.env
+
+# Model weights / generated checkpoints
+*.pt
+*.bin
+*.safetensors
+
+german_lora/
+german_tutor_lora/
+german_tutor_qwen_lora/
+german_tutor_qwen_lora_FINAL/
+EOF
