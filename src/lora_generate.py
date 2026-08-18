@@ -16,7 +16,7 @@ from peft import PeftModel
 
 MODEL_NAME = "Qwen/Qwen2.5-0.5B-Instruct"
 
-LORA_PATH = "german_tutor_qwen_lora"
+LORA_PATH = "../german_tutor_qwen_lora_FINAL"
 
 DEVICE = (
     "mps"
@@ -135,66 +135,52 @@ questions = [
 # Compare BASE vs LoRA
 # ============================================================
 
-for question in questions:
+if __name__ == "__main__":
 
-    print()
-    print("=" * 70)
-
-    print("QUESTION:")
-    print(question)
-
-
-    # ========================================================
-    # INPUT GUARDRAIL
-    # ========================================================
-
-    allowed, message = check_input(question)
-
-    if not allowed:
+    for question in questions:
 
         print()
-        print("GUARDRAIL:")
-        print(message)
+        print("=" * 70)
 
-        continue
+        print("QUESTION:")
+        print(question)
 
+        # INPUT GUARDRAIL
+        allowed, message = check_input(question)
 
-    # ========================================================
-    # BASE QWEN
-    # ========================================================
+        if not allowed:
 
-    print()
-    print("BASE QWEN:")
+            print()
+            print("GUARDRAIL:")
+            print(message)
 
-    base_answer = generate(
-        base_model,
-        question,
-    )
+            continue
 
-    print(base_answer)
+        # BASE QWEN
+        print()
+        print("BASE QWEN:")
 
+        base_answer = generate(
+            base_model,
+            question,
+        )
 
-    # ========================================================
-    # AFTER LoRA
-    # ========================================================
+        print(base_answer)
 
-    print()
-    print("AFTER LoRA:")
+        # AFTER LoRA
+        print()
+        print("AFTER LoRA:")
 
-    lora_answer = generate(
-        lora_model,
-        question,
-    )
+        lora_answer = generate(
+            lora_model,
+            question,
+        )
 
+        # OUTPUT GUARDRAIL
+        if check_output(lora_answer):
 
-    # ========================================================
-    # OUTPUT GUARDRAIL
-    # ========================================================
+            print(lora_answer)
 
-    if check_output(lora_answer):
+        else:
 
-        print(lora_answer)
-
-    else:
-
-        print("Output rejected by guardrail.")
+            print("Output rejected by guardrail.")

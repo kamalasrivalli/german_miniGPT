@@ -1,0 +1,12 @@
+.git
+.gitignore
+.DS_Store
+__pycache__
+*.pyc
+.venv
+data
+german_corpus.txt
+german_gpt.pt
+german_lora
+german_tutor_lora
+german_tutor_qwen_lora
